@@ -82,10 +82,43 @@
     </div>    
   </section>
 
-  <!-- 4. PPU -->
+  <!-- 4. KARTRIDŻ -->
+  <section class="slide" data-scene="cartridge" data-part="CZĘŚĆ I · GAME BOY" data-title="Kartridż = rozszerzenie sprzętu">
+    <div class="col-left narrow">
+      <p class="kicker">§ 04 · kartridż</p>
+      <h2 class="title-md">Kartridż to <em>sprzęt</em></h2>
+      <div class="cart-swap">
+        <div class="cart-intro" data-until="0">
+          <div class="win boot-log">
+            <div class="win-bar"><span>boot.log</span><i></i><i></i><i></i></div>
+            <div class="win-body mono">
+              <p><b>$0000</b> boot ROM, 256 B: logo + suma kontrolna</p>
+              <p><b>$FF50</b> ← 1: boot ROM się wyłącza</p>
+              <p><b>$0100</b> skok do kartridża. Tyle „systemu”.</p>
+            </div>
+          </div>
+          <ul class="bullets">
+            <li><b>Brak systemu operacyjnego</b>: gra dostaje cały sprzęt na wyłączność.</li>
+            <li>Kartridż siedzi <b>wprost na szynie CPU</b> (adresy, dane, odczyt/zapis), więc może w nim być <b>dowolny sprzęt</b>.</li>
+          </ul>
+        </div>
+        <dl class="specs cart-specs">
+          <div data-step="1"><dt>MBC</dt><dd>CPU widzi naraz 32 KB ROM-u, mapper podmienia banki → gry do <b>8 MB</b></dd></div>
+          <div data-step="2"><dt>Bateria + SRAM</dt><dd>zapis gry (Link’s Awakening, Pokémon Red/Blue); bateria padnie = <b>zapis znika</b></dd></div>
+          <div data-step="3"><dt>Zegar RTC</dt><dd>Pokémon Gold/Silver (MBC3): <b>dzień i noc</b>, wydarzenia w dni tygodnia</dd></div>
+          <div data-step="4"><dt>Wibracje</dt><dd>Pokémon Pinball (1999): silnik i <b>bateria AAA w kartridżu</b></dd></div>
+          <div data-step="5"><dt>Akcelerometr</dt><dd>Kirby Tilt ’n’ Tumble (MBC7, 2000): sterujesz <b>przechylaniem</b></span></dd></div>
+          <div data-step="6"><dt>Kamera</dt><dd>Game Boy Camera (1998): 128×112, 30 zdjęć; Rekord Guinessa za <b>najmniejszy aparat cyfrowy</b></dd></div>
+          <div data-step="7"><dt>Sonar</dt><dd>Pocket Sonar (Bandai, 1998, Japonia): <b>echosonar dla wędkarzy</b></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PPU -->
   <section class="slide" data-scene="ppu" data-part="CZĘŚĆ I · GAME BOY" data-title="Jak PPU składa obraz" data-steps="4">
     <div class="col-left narrow">
-      <p class="kicker">§ 04 · PPU</p>
+      <p class="kicker">§ 05 · PPU</p>
       <h2 class="title-md">Jak PPU<br><em>składa obraz</em></h2>
       <div class="ppu-swap">
       <div class="ppu-main" data-until="2">
@@ -125,10 +158,10 @@
     </div>
   </section>
 
-  <!-- 5. GRAFIKA -->
+  <!-- 6. GRAFIKA -->
   <section class="slide" data-scene="graphics" data-part="CZĘŚĆ I · GAME BOY" data-title="Dwa słowa o grafice" data-steps="3">
     <div class="col-left narrow">
-      <p class="kicker">§ 05 · pixel art</p>
+      <p class="kicker">§ 06 · pixel art</p>
       <h2 class="title-md">Dwa słowa<br>o <em>grafice</em></h2>
       <ul class="bullets">
         <li><b>Siatka 8×8</b> i <b>powtarzaj kafelki</b>: liczą się tylko unikalne.</li>
@@ -154,10 +187,10 @@
     </div>
   </section>
 
-  <!-- 6. DŹWIĘK -->
+  <!-- 7. DŹWIĘK -->
   <section class="slide" data-scene="sound" data-part="CZĘŚĆ I · GAME BOY" data-title="Dwa słowa o dźwięku" data-steps="5">
     <div class="col-left sound-left">
-      <p class="kicker">§ 06 · dźwięk</p>
+      <p class="kicker">§ 07 · dźwięk</p>
       <h2 class="title-md">Dwa słowa<br>o <em>dźwięku</em></h2>
       <ul class="bullets">
         <li><b>4 kanały</b>, każdy gra <b>jedną nutę naraz</b>.</li>
@@ -202,10 +235,10 @@
     </div>
   </section>
 
-  <!-- 7. NARZĘDZIA -->
+  <!-- 8. NARZĘDZIA -->
   <section class="slide" data-scene="tools" data-part="CZĘŚĆ I · GAME BOY" data-title="Jak pisać gry na Game Boya">
     <div class="col-left">
-      <p class="kicker">§ 07 · narzędzia</p>
+      <p class="kicker">§ 08 · narzędzia</p>
       <h2 class="title-md">Jak pisać gry<br>na <em>Game Boya</em></h2>
       <div class="win">
         <div class="win-bar"><span>narzedzia.htm</span><i></i><i></i><i></i></div>
@@ -221,10 +254,10 @@
     </div>
   </section>
 
-  <!-- 8. GB STUDIO -->
+  <!-- 9. GB STUDIO -->
   <section class="slide" data-scene="gbstudio" data-part="CZĘŚĆ I · GAME BOY" data-title="GB Studio 4.3.0 – przegląd">
     <div class="col-left">
-      <p class="kicker">§ 08 · przegląd</p>
+      <p class="kicker">§ 09 · przegląd</p>
       <h2 class="title-md">GB Studio <em>4.3.0</em> <span class="new">NEW!</span></h2>
       <div class="win">
         <div class="win-bar"><span>plusy_minusy.txt</span><i></i><i></i><i></i></div>
@@ -242,9 +275,9 @@
     </div>    
   </section>
 
-  <!-- 9. TYPY SCEN -->
+  <!-- 10. TYPY SCEN -->
   <section class="slide" data-scene="scenes" data-part="CZĘŚĆ I · GAME BOY" data-title="Typy scen">
-    <p class="kicker">§ 09 · typy scen</p>
+    <p class="kicker">§ 10 · typy scen</p>
     <h2 class="title-md">Typy <em>scen</em></h2>
     <div class="scene-grid">
       <figure class="scene-card"><img class="px" src="assets/game/fin.png" data-pal="deamon" alt=""><figcaption><b>Logo</b>statyczny ekran, bez gracza</figcaption></figure>
@@ -258,9 +291,9 @@
 
   <!-- ============================================================ CZĘŚĆ II -->
 
-  <!-- 10. GAME WORLD -->
+  <!-- 11. GAME WORLD -->
   <section class="slide live" data-scene="world" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Game World">
-    <p class="kicker">§ 10 · część II · na żywo</p>
+    <p class="kicker">§ 11 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md">Game <em>World</em></h2>
     <div class="win live-visual">
@@ -269,9 +302,9 @@
     </div>        
   </section>
 
-  <!-- 11. SPRITES -->
+  <!-- 12. SPRITES -->
   <section class="slide live" data-scene="sprites" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Sprites">
-    <p class="kicker">§ 11 · część II · na żywo</p>
+    <p class="kicker">§ 12 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md"><em>Sprite’y</em></h2>
     <div class="win live-visual">
@@ -284,9 +317,9 @@
     </div>    
   </section>
 
-  <!-- 12. PALETY -->
+  <!-- 13. PALETY -->
   <section class="slide live" data-scene="palettes" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Palety" data-steps="1">
-    <p class="kicker">§ 12 · część II · na żywo</p>
+    <p class="kicker">§ 13 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md"><em>Palety</em></h2>
     <div class="palette-row">
@@ -301,9 +334,9 @@
     </div>    
   </section>
 
-  <!-- 13. DIALOGI -->
+  <!-- 14. DIALOGI -->
   <section class="slide live" data-scene="dialogue" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Dialogi">
-    <p class="kicker">§ 13 · część II · na żywo</p>
+    <p class="kicker">§ 14 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md"><em>Dialogi</em></h2>
     <div class="dialog-row">
@@ -318,9 +351,9 @@
     </div>    
   </section>
 
-  <!-- 14. SKRYPTOWANIE -->
+  <!-- 15. SKRYPTOWANIE -->
   <section class="slide live" data-scene="scripting" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Skryptowanie">
-    <p class="kicker">§ 14 · część II · na żywo</p>
+    <p class="kicker">§ 15 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md"><em>Skryptowanie</em></h2>
     <div class="script-row">
@@ -339,6 +372,8 @@
       </div>
       <div class="hooks">
         <p><b>Scena</b> On Init</p>
+        <p><b>Scena</b> Brak On Update - niewidzialny aktor albo watek</p>
+        <p><b>Watki kooperacyjne</b> w ramach jednego rdzenia</p>
         <p><b>Aktor</b> On Interact · On Hit · On Update <em class="warn">co klatkę: drogie!</em></p>
         <p><b>Trigger</b> On Enter · On Leave</p>
         <p><b>Zmienne</b> globalne / lokalne / tymczasowe · 16-bit</p>
@@ -347,9 +382,9 @@
     </div>    
   </section>
 
-  <!-- 15. CUSTOM SCRIPTS -->
+  <!-- 16. CUSTOM SCRIPTS -->
   <section class="slide live" data-scene="custom" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Custom Scripts">
-    <p class="kicker">§ 15 · część II · na żywo</p>
+    <p class="kicker">§ 16 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md">Call <em>Script</em></h2>
     <div class="script-row">
@@ -371,14 +406,15 @@
         <p><b>Call Script</b> wspólna logika wołana z wielu miejsc</p>
         <p><b>Parametry</b> zmienne, aktorzy</p>
         <p><b>Brak return</b> wynik przez zmienną</p>
+        <p><b>Brak tablic</b> mozna uzyc wtyczki Deck Management Plugin</p>
         <p><b>Brak rekurencji</b></p>        
       </div>
     </div>    
   </section>
 
-  <!-- 16. DEBUGGER -->
+  <!-- 17. DEBUGGER -->
   <section class="slide live" data-scene="debugger" data-part="CZĘŚĆ II · GB STUDIO NA ŻYWO" data-title="Debugger">
-    <p class="kicker">§ 16 · część II · na żywo</p>
+    <p class="kicker">§ 17 · część II · na żywo</p>
     <p class="live-prompt"></p>
     <h2 class="title-md"><em>Debugger</em></h2>
     <div class="script-row">
@@ -396,10 +432,10 @@
 
   <!-- ============================================================ CZĘŚĆ III -->
 
-  <!-- 17. EJECT -->
+  <!-- 18. EJECT -->
   <section class="slide" data-scene="eject" data-part="CZĘŚĆ III · ZAKOŃCZENIE" data-title="Ejecting – wyjście poza edytor" data-steps="1">
     <div class="col-left">
-      <p class="kicker">§ 17 · eject</p>
+      <p class="kicker">§ 18 · eject</p>
       <h2 class="title-md"><em>Ejecting</em>:<br>wyjście poza edytor</h2>
       <ul class="bullets">
         <li><b>Eject Engine</b> → silnik (C + asm) kopiowany do <code>assets/engine</code>, edytujesz dowolnie.</li>
@@ -410,9 +446,9 @@
     </div>    
   </section>
 
-  <!-- 18. JAK GRAĆ + JAM -->
+  <!-- 19. JAK GRAĆ + JAM -->
   <section class="slide" data-scene="play" data-part="CZĘŚĆ III · ZAKOŃCZENIE" data-title="Jak w to grać + game jam">
-    <p class="kicker">§ 18 · graj · jamuj</p>
+    <p class="kicker">§ 19 · graj · jamuj</p>
     <h2 class="title-md">Jak zagrac</h2>
     <div class="play-grid">
       <div class="win">
@@ -441,10 +477,10 @@
     </div>    
   </section>
 
-  <!-- 19. KONIEC -->
+  <!-- 20. KONIEC -->
   <section class="slide" data-scene="end" data-part="CZĘŚĆ III · ZAKOŃCZENIE" data-title="Podsumowanie i Q&amp;A">
     <div class="col-left">
-      <p class="kicker">§ 19 · koniec</p>
+      <p class="kicker">§ 20 · koniec</p>
       <h1 class="title-xl">Dzięki!<br><em>Pytania?</em></h1>      
       <div class="end-links">
         <div class="win qr-box">

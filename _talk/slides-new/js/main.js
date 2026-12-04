@@ -61,7 +61,7 @@ document.querySelectorAll('img[data-todo]').forEach((img) => {
   img.src = 'assets/TODO/' + name;
 });
 
-// slajd 9: za szerokie obrazki scen powoli przewijają się w poziomie
+// slajd 10: za szerokie obrazki scen powoli przewijają się w poziomie
 document.querySelectorAll('.scene-card img').forEach((img) => {
   const pan = () => {
     const bw = 236, bh = 212; // rozmiar ramki z css (.scene-card img); slajd może być ukryty
@@ -82,10 +82,10 @@ loadImage(GAME('player.png')).then((im) => {
   document.querySelector('.sprite-frames')?.style.setProperty('--sheet', `url(${recolor(im, 'deamon').toDataURL()})`);
 });
 
-// --- slajd 6: dźwięk (oscyloskopy + odtwarzanie kanałów) -------------------------------
+// --- slajd 7: dźwięk (oscyloskopy + odtwarzanie kanałów) -------------------------------
 const sound = initSound(document.querySelector('.slide[data-scene="sound"]'));
 
-// --- slajd 5: kafelki -----------------------------------------------------------
+// --- slajd 6: kafelki -----------------------------------------------------------
 let tiles = null;
 initTiles({
   canvas: document.getElementById('tiles-canvas'),
@@ -95,10 +95,10 @@ initTiles({
 }).then((t) => { tiles = t; if (slides[idx].dataset.scene === 'graphics') tiles.setStep(step); })
   .catch((e) => console.warn(e));
 
-// --- slajd 19: QR -------------------------------------------------------------
+// --- slajd 20: QR -------------------------------------------------------------
 drawQR(document.getElementById('qr'), 'https://aare.itch.io/foul-deamon-i-command-thee');
 
-// --- slajd 16: „debugger” -----------------------------------------------------------
+// --- slajd 17: „debugger” -----------------------------------------------------------
 const dbg = { goal: 5, sock: 0, match: 0, candle: 0, timer: 90 };
 let dbgTimer = 0;
 function dbgTick() {
@@ -117,7 +117,7 @@ function dbgTick() {
   }
 }
 
-// --- linia skanowania (slajd 4) zsynchronizowana z 3D ------------------------------
+// --- linia skanowania (slajd 5) zsynchronizowana z 3D ------------------------------
 const marker = document.getElementById('ppu-marker');
 function syncMarker() {
   const line = stage.objects.ppu?.obj.userData.line;

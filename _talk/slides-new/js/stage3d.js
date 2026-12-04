@@ -8,6 +8,7 @@ import { createGameBoy } from './models/gameboy.js';
 import { createCartridge, labelRGBDS, labelGBDK, labelGBStudio } from './models/cartridge.js';
 import { createLynx, createGameGear, createSupervision, createPocketPhoto, createLightPhoto, createColorPhoto } from './models/rivals.js';
 import { createPPU } from './models/ppu.js';
+import { createCartLab } from './models/cartlab.js';
 import { canvasTexture } from './models/common.js';
 import { STATES } from './states.js';
 
@@ -137,6 +138,7 @@ export class Stage {
     add('gbdk', createCartridge({ label: labelGBDK(), color: '#4a3f5c' }));
     add('gbstudio', createCartridge({ label: labelGBStudio(gbsLogo), color: '#6a3f7a' }));
     add('ppu', createPPU());
+    add('cartlab', createCartLab({ label: fdLabel }));
 
     // etykiety wylatujące przy „ejectowaniu”
     const fly = new THREE.Group();
@@ -268,6 +270,10 @@ export class Stage {
       ppu.obj.userData.setVariant?.(cfg.ppuVariant);
       ppu.obj.userData.update(t, cfg.ppuSpeed ?? 1);
     }
+
+    // kartridż z modułami (slajd 4)
+    const cl = this.objects.cartlab;
+    if (cl && cl.obj.visible) cl.obj.userData.update(t, cfg.cartMode);
 
     // latające etykiety
     if (this.fly) {

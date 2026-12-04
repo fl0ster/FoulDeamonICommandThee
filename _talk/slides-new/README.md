@@ -1,6 +1,6 @@
 # Slajdy: Jak zrobić grę na Game Boya w GB Studio
 
-Prezentacja jako strona www (three.js), 19 slajdów według `../Draft.md`.
+Prezentacja jako strona www (three.js), 20 slajdów według `../Draft.md`.
 Działa w pełni offline: three.js, fonty i generator QR są w `vendor/` i `fonts/`.
 
 ## Uruchomienie
@@ -36,10 +36,10 @@ Adres `#/numer/krok` (np. `#/3/5`) otwiera konkretny slajd i krok.
 - `js/main.js`: nawigacja, skalowanie 1920×1080, widok prelegenta
 - `js/states.js`: **stan sceny 3D dla każdego slajdu** (kamera, obiekty, etykiety, ekran GB): tu najłatwiej poprawić kadrowanie
 - `js/stage3d.js`: scena three.js, płynne przejścia, etykiety 3D → HTML
-- `js/models/`: proceduralne modele (Game Boy DMG / Pocket / Light / Color, kartridże, warstwy PPU); konkurencja (Lynx, Game Gear, Supervision) oraz Pocket / Light / Color na osi czasu (slajd 2) to zdjęcia na płaszczyznach 3D (`assets/rivals/`)
+- `js/models/`: proceduralne modele (Game Boy DMG / Pocket / Light / Color, kartridże, warstwy PPU, `cartlab.js`: rozłożony kartridż z modułami na slajdzie 4); konkurencja (Lynx, Game Gear, Supervision) oraz Pocket / Light / Color na osi czasu (slajd 2) to zdjęcia na płaszczyznach 3D (`assets/rivals/`)
 - `js/screen.js`: ekran GB 160×144 renderowany z assetów gry (tła, sprite’y, font `gbs-mono`, ramka 9-slice), z przełączaniem palety
-- `js/tiles.js`: slajd 5, liczenie unikalnych kafelków 8×8 na żywo z `mage_1_1_bg.png`
-- `js/sound.js`: slajd 6, oscyloskopy 4 kanałów APU i ich brzmienie (klik w okno lub klawisze 1–4, 5 = wszystkie razem)
+- `js/tiles.js`: slajd 6, liczenie unikalnych kafelków 8×8 na żywo z `mage_1_1_bg.png`
+- `js/sound.js`: slajd 7, oscyloskopy 4 kanałów APU i ich brzmienie (klik w okno lub klawisze 1–4, 5 = wszystkie razem)
 - `assets/game/`: kopie assetów z `FoulDeamonICommandThee/`
 
 ## Do uzupełnienia (`assets/TODO/`)
@@ -49,14 +49,14 @@ Wrzuć pliki o tych nazwach, a prezentacja sama je podmieni (do tego czasu wida�
 | Plik | Gdzie |
 |---|---|
 | `author.jpg` | slajd 1, okno about_me (kwadrat) |
-| `gbstudio-logo.png` | slajd 8 + etykieta kartridża GB Studio w 3D (przezroczyste tło) |
-| `scene-platformer.png` | slajd 9, Platformer (160×144 lub podobne proporcje) |
-| `scene-adventure.png` | slajd 9, Adventure |
-| `scene-shmup.png` | slajd 9, Shoot ’Em Up |
-| `scene-pointnclick.png` | slajd 9, Point and Click |
+| `gbstudio-logo.png` | slajd 9 + etykieta kartridża GB Studio w 3D (przezroczyste tło) |
+| `scene-platformer.png` | slajd 10, Platformer (160×144 lub podobne proporcje) |
+| `scene-adventure.png` | slajd 10, Adventure |
+| `scene-shmup.png` | slajd 10, Shoot ’Em Up |
+| `scene-pointnclick.png` | slajd 10, Point and Click |
 
 Do sprawdzenia:
-- Wartości zmiennych na slajdzie 16 (debugger) są poglądowe i animowane; prawdziwe pokazujesz w GB Studio.
+- Wartości zmiennych na slajdzie 17 (debugger) są poglądowe i animowane; prawdziwe pokazujesz w GB Studio.
 - Modele 3D Game Boyów są uproszczone (proceduralne, bez logotypów).
 
 ## Licencje zależności

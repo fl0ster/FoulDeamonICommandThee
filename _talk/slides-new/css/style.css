@@ -269,7 +269,18 @@ code { font-family: var(--mono); background: rgba(165, 99, 189, .18); border: 1p
 .specs > div.now dt { color: var(--hot); }
 .specs > div.shown:not(.now) { opacity: .62; }
 
-/* --- 4. PPU ----------------------------------------------------------------- */
+/* --- 4. kartridż ------------------------------------------------------------- */
+.cart-swap { display: grid; }
+.cart-swap > * { grid-area: 1 / 1; }
+.cart-intro { display: flex; flex-direction: column; gap: 28px; }
+.boot-log .win-body { display: flex; flex-direction: column; gap: 10px; font-size: 22px; line-height: 1.3; }
+.boot-log b { color: var(--hot); display: inline-block; min-width: 96px; }
+.slide[data-scene="cartridge"] .bullets { font-size: 26px; gap: 16px; }
+.cart-specs { margin-top: 0; gap: 4px; }
+.cart-specs > div { grid-template-columns: 210px 1fr; padding: 7px 16px; }
+.cart-specs dd { font-size: 22px; line-height: 1.3; }
+
+/* --- 5. PPU ----------------------------------------------------------------- */
 .layers { margin: 0; padding: 0; list-style: none; counter-reset: l; display: flex; flex-direction: column; gap: 18px; }
 .layers li { counter-increment: l; display: grid; grid-template-columns: 62px 1fr; grid-template-rows: auto auto; column-gap: 12px; }
 .layers li::before { content: counter(l); grid-row: span 2; font: 700 34px/1 var(--pixel); color: var(--void); background: var(--lite); width: 50px; height: 50px; display: grid; place-items: center; box-shadow: 4px 4px 0 var(--panel); }
@@ -445,7 +456,7 @@ code { font-family: var(--mono); background: rgba(165, 99, 189, .18); border: 1p
 .end-badges { position: absolute; right: 120px; bottom: 112px; }
 .photo-credit { position: absolute; right: 120px; top: 132px; font: 400 13px/1 var(--pixel); letter-spacing: .08em; color: var(--dim); opacity: .75; }
 
-/* --- slajd 6: dźwięk (4 kanały APU) --------------------------------------- */
+/* --- slajd 7: dźwięk (4 kanały APU) --------------------------------------- */
 .slide[data-scene="sound"] .sound-left { width: 640px; }
 .slide[data-scene="sound"] .bullets { font-size: 26px; }
 .apu-grid { position: absolute; right: 100px; top: 140px; width: 1040px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -462,7 +473,7 @@ code { font-family: var(--mono); background: rgba(165, 99, 189, .18); border: 1p
 .apu-ch.playing .apu-play { opacity: 1; color: #ff8fd0; }
 .apu-all { cursor: pointer; align-self: flex-start; background: linear-gradient(180deg, #8e3a92, #4a1063); text-align: left; }
 
-/* --- slajd 4: OAM i limit 10 sprite'ów na linię --------------------------- */
+/* --- slajd 5: OAM i limit 10 sprite'ów na linię --------------------------- */
 .ppu-swap { display: grid; }
 .ppu-swap > * { grid-area: 1 / 1; align-self: start; }
 .ppu-main { display: flex; flex-direction: column; gap: 30px; }
@@ -475,7 +486,7 @@ code { font-family: var(--mono); background: rgba(165, 99, 189, .18); border: 1p
 .oam-entry span:last-child { border-right: 0; }
 .oam-entry b { display: block; font: 400 17px/1 var(--pixel); letter-spacing: .06em; color: var(--cream); margin-bottom: 6px; }
 
-/* --- slajd 4: HBlank -------------------------------------------------------- */
+/* --- slajd 5: HBlank -------------------------------------------------------- */
 .hblank-win { width: 820px; }
 .hblank-win .win-body { display: flex; flex-direction: column; gap: 14px; font-size: 21px; line-height: 1.42; }
 .hblank-win p { margin: 0; color: var(--dim); }

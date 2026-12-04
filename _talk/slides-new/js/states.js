@@ -30,6 +30,27 @@ const HW_SCREEN = {
   6: { mode: 'walk', palette: 'dmg' }, 7: { mode: 'tiles', src: 'mage_2_2_bg', palette: 'dmg' },
 };
 
+// slajd 4: kroki = punkty listy (0 szyna, 1 MBC, 2 bateria, 3 zegar, 4 wibracje, 5 akcelerometr, 6 kamera, 7 sonar)
+const CART_MODES = ['bus', 'mbc', 'battery', 'rtc', 'rumble', 'accel', 'camera', 'sonar'];
+const CART_VIEW = {
+  bus: { cam: [0, 0.5, 27], look: [0, 0, 0] },
+  mbc: { cam: [0, 1.5, 30], look: [0, 1, 0] },
+  camera: { cam: [0, 1.5, 31], look: [0, 1.2, 0] },
+  sonar: { cam: [0, -2.5, 38], look: [0, -3.4, 0] },
+};
+// współrzędne `at` w układzie płytki (part: 'pcb')
+const CL = (at, text, side = 'top', cls = '') => ({ obj: 'cartlab', part: 'pcb', at, text, side, cls });
+const CART_LABELS = {
+  bus: [CL([0, -2.75, 0.1], '32 piny = szyna CPU', 'bottom'), CL([-1.1, 2.15, 0.2], '$0100 · tu startuje gra', 'top', 'hot')],
+  mbc: [CL([1.4, 4.35, 0.2], 'MBC wkłada bank do okna $4000', 'top', 'hot')],
+  battery: [CL([-0.85, -1.7, 0.2], 'bateria CR2025 podtrzymuje SRAM', 'bottom', 'hot')],
+  rtc: [CL([0, 0.9, 0.45], 'zegar RTC chodzi przy wyłączonej konsoli', 'top', 'hot')],
+  rumble: [CL([0, -2.1, 0.4], 'silnik z mimośrodem + własna bateria AAA', 'bottom', 'hot')],
+  accel: [CL([0, 2.9, 0.1], 'akcelerometr: strzałki = 2 osie grawitacji', 'top', 'hot')],
+  camera: [CL([0, 3.9 + 0.95, 0.1], 'oko 128×112 · 30 zdjęć', 'top', 'hot')],
+  sonar: [CL([0, -6.4, 0.3], 'echosonar · ryby do ~20 m', 'left', 'hot')],
+};
+
 export const STATES = {
   intro: () => ({
     cam: [0, 1, 47], look: [0, 0, 0], shift: [0.22, 0],
@@ -89,6 +110,18 @@ export const STATES = {
     labels: HW_LABELS[step] || [],
     screen: HW_SCREEN[step] || { mode: 'title', palette: 'dmg' },
   }),
+
+  // slajd 4: kartridż rozłożony na obudowę i płytkę; kroki = moduły w kartridżu
+  cartridge: (step) => {
+    const mode = CART_MODES[step] || 'bus';
+    const view = CART_VIEW[mode] || CART_VIEW.bus;
+    return {
+      cam: view.cam, look: view.look, shift: [0.25, 0],
+      objects: { cartlab: { pos: [-1.4, 0, 0], rot: [0.05, -0.22, 0], explode: 1, sway: mode === 'accel' ? 0 : 0.05 } },
+      labels: CART_LABELS[mode] || [],
+      cartMode: mode,
+    };
+  },
 
   ppu: (step) => (step >= 4 ? {
     // HBlank: Game Boy z falującym ekranem (inny SCX w każdej linii)
