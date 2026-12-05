@@ -89,6 +89,58 @@ function batteryTexture() {
 }
 
 /**
+ * Like roundedSlab, but with a notch cut down from the top edge (the cartridge bay).
+ * The bevel grows the outline by b, so the notch is cut b wider/deeper to end up at bay size.
+ */
+function notchedSlab(w, h, d, radii, b, bay) {
+  const r = (k) => Math.max(0, (radii[k] ?? 0) - b);
+  const tl = r('tl'), tr = r('tr'), br = r('br'), bl = r('bl');
+  const x0 = -w / 2 + b, x1 = w / 2 - b, y0 = -h / 2 + b, y1 = h / 2 - b;
+  const nx = bay.w / 2 + b, ny = bay.bottom - b, nr = 0.35;
+  const s = new THREE.Shape();
+  s.moveTo(x0 + bl, y0);
+  s.lineTo(x1 - br, y0);
+  if (br > 0) s.absarc(x1 - br, y0 + br, br, -Math.PI / 2, 0, false);
+  s.lineTo(x1, y1 - tr);
+  if (tr > 0) s.absarc(x1 - tr, y1 - tr, tr, 0, Math.PI / 2, false);
+  s.lineTo(nx, y1);
+  s.lineTo(nx, ny + nr);
+  s.absarc(nx - nr, ny + nr, nr, 0, -Math.PI / 2, true);
+  s.lineTo(-nx + nr, ny);
+  s.absarc(-nx + nr, ny + nr, nr, -Math.PI / 2, -Math.PI, true);
+  s.lineTo(-nx, y1);
+  s.lineTo(x0 + tl, y1);
+  if (tl > 0) s.absarc(x0 + tl, y1 - tl, tl, Math.PI / 2, Math.PI, false);
+  s.lineTo(x0, y0 + bl);
+  if (bl > 0) s.absarc(x0 + bl, y0 + bl, bl, Math.PI, Math.PI * 1.5, false);
+  const g = new THREE.ExtrudeGeometry(s, {
+    depth: Math.max(0.001, d - 2 * b), bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 4, curveSegments: 20,
+  });
+  g.translate(0, 0, b);
+  g.computeVertexNormals();
+  return g;
+}
+
+function stickerTexture() {
+  return canvasTexture(460, 110, (ctx, w, h) => {
+    ctx.fillStyle = '#d9d6cf';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#7d7a86';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(6, 6, w - 12, h - 12);
+    ctx.fillStyle = '#3a3640';
+    ctx.textBaseline = 'middle';
+    ctx.font = '700 26px "Silkscreen", monospace';
+    ctx.fillText('GAME BOY', 22, h / 2 - 16);
+    ctx.font = '600 17px "JetBrains Mono", monospace';
+    ctx.fillText('MODEL NO. DMG-01', 22, h / 2 + 18);
+    ctx.textAlign = 'right';
+    ctx.fillText('DC 6V  0.7W', w - 22, h / 2 - 16);
+    ctx.fillText('MADE IN JAPAN', w - 22, h / 2 + 18);
+  });
+}
+
+/**
  * @param {object} o
  * @param {string} o.variant    dmg | pocket | light | color
  * @param {THREE.Texture} o.screen  tekstura ekranu (GBScreen.texture)
@@ -157,14 +209,70 @@ export function createGameBoy({ variant = 'dmg', screen, internals = false, cart
   registerPart(root, 'front', front, [0, 0, 5.5]);
   root.add(front);
 
+  // Back: the cartridge sits in a bay cut into the back shell, open at the top edge
+  // (the cart slides in from the top), with its label flush with the back surface.
+  const { w: cw, h: ch } = CART_SIZE;
+  const cy = h / 2 - ch / 2 - 0.1; // cart top edge just below the top of the case
+  const bay = V.cart ? { w: cw + 0.3, bottom: cy - ch / 2 + 0.25 } : null; // lower lip hides the connector end
   const back = new THREE.Group();
-  const backShell = new THREE.Mesh(roundedSlab(w, h, half, V.radii, 0.16), plastic(V.color));
+  const backShell = new THREE.Mesh(
+    bay ? notchedSlab(w, h, half, V.radii, 0.16, bay) : roundedSlab(w, h, half, V.radii, 0.16),
+    plastic(V.color)
+  );
   backShell.position.z = -half;
   back.add(backShell);
-  // pokrywa baterii
-  const door = new THREE.Mesh(roundedSlab(w * 0.72, h * 0.36, 0.08, { tl: 0.3, tr: 0.3, br: 0.3, bl: 0.3 }, 0.03), plastic(V.color, { roughness: 0.6 }));
-  door.position.set(0, -h * 0.22, -half - 0.06);
+  const zb = -half; // back surface
+  const doorH = h * 0.36, doorY = -h * 0.22, doorW = w * 0.72;
+  if (bay) {
+    // dark floor of the bay, visible around the cart and when the cart is pulled out
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(bay.w, h / 2 - bay.bottom),
+      new THREE.MeshStandardMaterial({ color: '#2a2630', roughness: 0.85, side: THREE.DoubleSide })
+    );
+    floor.rotation.y = Math.PI;
+    floor.position.set(0, (h / 2 + bay.bottom) / 2, zb + 0.97);
+    back.add(floor);
+    // edge connector at the bottom of the bay
+    const conn = new THREE.Mesh(new THREE.BoxGeometry(cw - 0.6, 0.35, 0.5), new THREE.MeshStandardMaterial({ color: '#1b1820', roughness: 0.9 }));
+    conn.position.set(0, bay.bottom + 0.18, zb + 0.7);
+    back.add(conn);
+    // model sticker between the bay and the battery door
+    const top = doorY + doorH / 2;
+    const sh = Math.min(1.1, bay.bottom - top - 0.45);
+    if (sh > 0.4) {
+      const sticker = new THREE.Mesh(new THREE.PlaneGeometry(4.6, sh), new THREE.MeshStandardMaterial({ map: stickerTexture(), roughness: 0.8 }));
+      sticker.rotation.y = Math.PI;
+      sticker.position.set(0, (bay.bottom + top) / 2, zb - 0.004);
+      back.add(sticker);
+    }
+  }
+  // battery door with a grip and a ▼ "slide down" arrow
+  const doorMat = plastic(V.color, { roughness: 0.6 });
+  const door = new THREE.Mesh(roundedSlab(doorW, doorH, 0.08, { tl: 0.3, tr: 0.3, br: 0.3, bl: 0.3 }, 0.03), doorMat);
+  door.position.set(0, doorY, zb - 0.06);
   back.add(door);
+  const ridgeGeo = new THREE.BoxGeometry(doorW * 0.45, 0.07, 0.05);
+  for (let i = 0; i < 6; i++) {
+    const r = new THREE.Mesh(ridgeGeo, doorMat);
+    r.position.set(0, doorY + doorH / 2 - 0.55 - i * 0.2, zb - 0.08);
+    back.add(r);
+  }
+  const arrow = new THREE.Shape();
+  arrow.moveTo(-0.3, 0); arrow.lineTo(0.3, 0); arrow.lineTo(0, -0.35); arrow.lineTo(-0.3, 0);
+  const arrowMesh = new THREE.Mesh(new THREE.ExtrudeGeometry(arrow, { depth: 0.03, bevelEnabled: false }), plastic(new THREE.Color(V.color).multiplyScalar(0.8)));
+  arrowMesh.rotation.y = Math.PI;
+  arrowMesh.position.set(0, doorY + doorH / 2 - 1.95, zb - 0.07);
+  back.add(arrowMesh);
+  // screws: beside the cart bay and at mid height
+  const screwGeo = new THREE.CylinderGeometry(0.17, 0.17, 0.04, 20);
+  const screwMat = metal('#8d8a96', 0.45);
+  const sx = Math.min(w / 2 - 0.65, (bay ? bay.w / 2 : w * 0.3) + 0.75);
+  for (const [x, y] of [[-sx, h / 2 - 1.2], [sx, h / 2 - 1.2], [-sx, doorY + doorH / 2 + 0.5], [sx, doorY + doorH / 2 + 0.5]]) {
+    const s = new THREE.Mesh(screwGeo, screwMat);
+    s.rotation.x = Math.PI / 2;
+    s.position.set(x, y, zb - 0.005);
+    back.add(s);
+  }
   registerPart(root, 'back', back, [0, 0, -8.5]);
   root.add(back);
 
@@ -196,25 +304,10 @@ export function createGameBoy({ variant = 'dmg', screen, internals = false, cart
   if (V.cart) {
     const cart = createCartridge({ label: cartLabel, color: cartColor || '#6f6b76' });
     const cartHolder = new THREE.Group();
-    cart.rotation.y = Math.PI; // etykieta do tyłu, jak w prawdziwym GB
+    cart.rotation.y = Math.PI; // label faces the back, as on a real Game Boy
     cartHolder.add(cart);
-    // po włożeniu górna krawędź kartridża jest równo z obudową (nie wystaje),
-    // a tył z etykietą widać w otworze slotu
-    const { w: cw, h: ch } = CART_SIZE;
-    const cy = h / 2 - ch / 2 - 0.1;
-    cartHolder.position.set(0, cy, -half + 0.35);
-    // ciemna szczelina slotu wokół kartridża (część tylnej obudowy)
-    const ring = roundedShape(cw + 0.36, ch + 0.2, { tl: 0.25, tr: 0.25, br: 0.25, bl: 0.25 });
-    const hole = new THREE.Path();
-    hole.moveTo(-cw / 2 - 0.02, -ch / 2 - 0.02); hole.lineTo(cw / 2 + 0.02, -ch / 2 - 0.02);
-    hole.lineTo(cw / 2 + 0.02, ch / 2 + 0.02); hole.lineTo(-cw / 2 - 0.02, ch / 2 + 0.02);
-    ring.holes.push(hole);
-    const slot = new THREE.Mesh(
-      new THREE.ExtrudeGeometry(ring, { depth: 0.012, bevelEnabled: false, curveSegments: 6 }),
-      new THREE.MeshStandardMaterial({ color: '#2a2630', roughness: 0.85 })
-    );
-    slot.position.set(0, cy - 0.04, -half - 0.022);
-    back.add(slot);
+    // inside the bay: label side almost flush with the back surface, nothing sticks out
+    cartHolder.position.set(0, cy, -half + 0.52);
     registerPart(root, 'cart', cartHolder, [0, 3.2, -5.5]);
     root.add(cartHolder);
   }

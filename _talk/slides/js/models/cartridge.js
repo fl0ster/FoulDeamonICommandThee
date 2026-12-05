@@ -137,21 +137,21 @@ function codeLines(ctx, lines, y0, w) {
 
 export function labelRGBDS() {
   return canvasTexture(460, 400, (ctx, w, h) => {
-    labelBase(ctx, w, h, P.dark, 'RGBDS', 'asembler SM83');
-    codeLines(ctx, ['; czekaj na VBlank', 'ld a, [rLY]', 'cp 144', 'jr c, WaitVBlank', 'ld [hl+], a'], 175, w);
+    labelBase(ctx, w, h, P.dark, 'RGBDS', 'SM83 assembly');
+    codeLines(ctx, ['; wait for VBlank', 'ld a, [rLY]', 'cp 144', 'jr c, WaitVBlank', 'ld [hl+], a'], 175, w);
   });
 }
 
 export function labelGBDK() {
   return canvasTexture(460, 400, (ctx, w, h) => {
-    labelBase(ctx, w, h, P.mid, 'GBDK-2020', 'język C');
-    codeLines(ctx, ['// tło z kafelków', 'set_bkg_data(0,n,t);', 'set_bkg_tiles(0,0,', '  20,18,map);', 'SHOW_BKG;'], 175, w);
+    labelBase(ctx, w, h, P.mid, 'GBDK-2020', 'C language');
+    codeLines(ctx, ['// tile background', 'set_bkg_data(0,n,t);', 'set_bkg_tiles(0,0,', '  20,18,map);', 'SHOW_BKG;'], 175, w);
   });
 }
 
 export function labelGBStudio(logoImg) {
   return canvasTexture(460, 400, (ctx, w, h) => {
-    labelBase(ctx, w, h, P.hi, 'GB STUDIO', 'bez kodu · 4.3.0');
+    labelBase(ctx, w, h, P.hi, 'GB STUDIO', 'no code · 4.3.0');
     if (logoImg) {
       const s = Math.min((w - 60) / logoImg.width, 190 / logoImg.height);
       ctx.drawImage(logoImg, (w - logoImg.width * s) / 2, 180, logoImg.width * s, logoImg.height * s);

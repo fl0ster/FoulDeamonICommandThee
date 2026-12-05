@@ -138,11 +138,11 @@ export class Stage {
     add('gbdk', createCartridge({ label: labelGBDK(), color: '#4a3f5c' }));
     add('gbstudio', createCartridge({ label: labelGBStudio(gbsLogo), color: '#6a3f7a' }));
     add('ppu', createPPU());
-    add('cartlab', createCartLab({ label: fdLabel }));
+    add('cartlab', createCartLab()); // slide 4: cartridge without the game label
 
     // etykiety wylatujące przy „ejectowaniu”
     const fly = new THREE.Group();
-    ['C', 'ASM', 'PLUGINY', 'FIZYKA', 'KAMERA', 'RASTER FX', 'PARALLAX', 'AUDIO', 'ZAPIS', 'NOWE SCENY']
+    ['C', 'ASM', 'PLUGINS', 'PHYSICS', 'CAMERA', 'RASTER FX', 'PARALLAX', 'AUDIO', 'SAVES', 'NEW SCENES']
       .forEach((t, i, arr) => {
         const s = flyLabel(t);
         s.userData.a = (i / arr.length) * Math.PI * 2;

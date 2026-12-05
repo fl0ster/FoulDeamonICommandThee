@@ -11,16 +11,16 @@ const PART2_GB = (screen) => ({
 });
 
 const HW_LABELS = {
-  1: [{ obj: 'gb', part: 'cpu', at: [0, 1.0, 0.3], text: 'CPU · Sharp SM83 · 4,19 MHz', side: 'top' }],
+  1: [{ obj: 'gb', part: 'cpu', at: [0, 1.0, 0.3], text: 'CPU · Sharp SM83 · 4.19 MHz', side: 'top' }],
   2: [
     { obj: 'gb', part: 'wram', at: [0, 0.45, 0.3], text: 'WRAM · 8 KB', side: 'top' },
     { obj: 'gb', part: 'vram', at: [0, -0.45, 0.3], text: 'VRAM · 8 KB', side: 'bottom' },
   ],
-  3: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: '160 × 144 px · 4 odcienie', side: 'top' }],
-  4: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: 'kafelki 8×8 · max 384 w VRAM', side: 'top' }],
-  5: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: '40 sprite’ów · max 10 na linię', side: 'top' }],
-  6: [{ obj: 'gb', part: 'speaker', at: [0, -0.9, 0], text: '4 kanały: 2× pulse · wave · noise', side: 'bottom' }],
-  7: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: 'brak framebuffera → tylko kafelki', side: 'top' }],
+  3: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: '160 × 144 px · 4 shades', side: 'top' }],
+  4: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: '8×8 tiles · max 384 in VRAM', side: 'top' }],
+  5: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: '40 sprites · max 10 per line', side: 'top' }],
+  6: [{ obj: 'gb', part: 'speaker', at: [0, -0.9, 0], text: '4 channels: 2× pulse · wave · noise', side: 'bottom' }],
+  7: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: 'no framebuffer → tiles only', side: 'top' }],
 };
 // kroki = punkty listy na slajdzie: 1 CPU, 2 RAM/VRAM, 3 ekran, 4 tile, 5 sprite’y, 6 dźwięk, 7 framebuffer
 const HW_HIGHLIGHT = { 1: ['cpu'], 2: ['wram', 'vram'], 3: ['lcd'], 4: ['lcd'], 5: ['lcd'], 6: ['speaker'], 7: ['lcd'] };
@@ -41,14 +41,14 @@ const CART_VIEW = {
 // współrzędne `at` w układzie płytki (part: 'pcb')
 const CL = (at, text, side = 'top', cls = '') => ({ obj: 'cartlab', part: 'pcb', at, text, side, cls });
 const CART_LABELS = {
-  bus: [CL([0, -2.75, 0.1], '32 piny = szyna CPU', 'bottom'), CL([-1.1, 2.15, 0.2], '$0100 · tu startuje gra', 'top', 'hot')],
-  mbc: [CL([1.4, 4.35, 0.2], 'MBC wkłada bank do okna $4000', 'top', 'hot')],
-  battery: [CL([-0.85, -1.7, 0.2], 'bateria CR2025 podtrzymuje SRAM', 'bottom', 'hot')],
-  rtc: [CL([0, 0.9, 0.45], 'zegar RTC chodzi przy wyłączonej konsoli', 'top', 'hot')],
-  rumble: [CL([0, -2.1, 0.4], 'silnik z mimośrodem + własna bateria AAA', 'bottom', 'hot')],
-  accel: [CL([0, 2.9, 0.1], 'akcelerometr: strzałki = 2 osie grawitacji', 'top', 'hot')],
-  camera: [CL([0, 3.9 + 0.95, 0.1], 'oko 128×112 · 30 zdjęć', 'top', 'hot')],
-  sonar: [CL([0, -6.4, 0.3], 'echosonar · ryby do ~20 m', 'left', 'hot')],
+  bus: [CL([0, -2.75, 0.1], '32 pins = CPU bus', 'bottom'), CL([-1.1, 2.15, 0.2], '$0100 · the game starts here', 'top', 'hot')],
+  mbc: [CL([1.4, 4.35, 0.2], 'MBC puts a bank into the $4000 window', 'top', 'hot')],
+  battery: [CL([-0.85, -1.7, 0.2], 'CR2025 battery keeps the SRAM alive', 'bottom', 'hot')],
+  rtc: [CL([0, 0.9, 0.45], 'RTC clock keeps running with the console off', 'top', 'hot')],
+  rumble: [CL([0, -2.1, 0.4], 'eccentric-weight motor + its own AAA battery', 'bottom', 'hot')],
+  accel: [CL([0, 2.9, 0.1], 'accelerometer: arrows = 2 gravity axes', 'top', 'hot')],
+  camera: [CL([0, 3.9 + 0.95, 0.1], 'eye 128×112 · 30 photos', 'top', 'hot')],
+  sonar: [CL([0, -6.4, 0.3], 'sonar · fish down to ~20 m', 'left', 'hot')],
 };
 
 export const STATES = {
@@ -91,7 +91,7 @@ export const STATES = {
       labels: [
         { obj: 'gb', at: [0, -8.0, 0], text: '1989 · DMG', side: 'bottom', cls: 'hot' },
         { obj: 'pocket', at: [0, -6.4, 0], text: '1996 · Pocket', side: 'bottom' },
-        { obj: 'light', at: [0, -6.4, 0], text: '1998 · Light (Japonia)', side: 'bottom' },
+        { obj: 'light', at: [0, -6.4, 0], text: '1998 · Light (Japan)', side: 'bottom' },
         { obj: 'gbcPhoto', at: [0, -6.4, 0], text: '1998 · Color', side: 'bottom' },
       ],
       screen: { mode: 'title', palette: 'dmg' },
@@ -127,7 +127,7 @@ export const STATES = {
     // HBlank: Game Boy z falującym ekranem (inny SCX w każdej linii)
     cam: [0, 0, 40], look: [0, 0, 0], shift: [0.27, -0.02],
     objects: { gb: { pos: [0, 0, 0], rot: [-0.06, -0.28, 0.02], sway: 0.12, float: 0.15 } },
-    labels: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: 'HBlank: nowy SCX co linię', side: 'top', cls: 'hot' }],
+    labels: [{ obj: 'gb', part: 'lcd', at: [0, 2.15, 0], text: 'HBlank: new SCX every line', side: 'top', cls: 'hot' }],
     screen: { mode: 'hblank', palette: 'dmg' },
   } : {
     cam: [0, 3, 30], look: [0, 0, 0], shift: [0.25, step >= 1 ? 0.05 : 0],
@@ -135,10 +135,10 @@ export const STATES = {
     labels: step >= 1 ? [
       { obj: 'ppu', part: 'bg', at: [-2.4, 2.16, 0], text: '1 · Background 32×32', side: 'top' },
       { obj: 'ppu', part: 'win', at: [-2.4, 2.16, 0], text: '2 · Window', side: 'top' },
-      { obj: 'ppu', part: 'spr', at: [-2.4, 2.16, 0], text: step >= 3 ? '3 · OAM: 6 skarpetek = 12 sprite’ów' : '3 · Sprite’y (OAM)', side: 'top' },
+      { obj: 'ppu', part: 'spr', at: [-2.4, 2.16, 0], text: step >= 3 ? '3 · OAM: 6 socks = 12 sprites' : '3 · Sprites (OAM)', side: 'top' },
       step >= 3
-        ? { obj: 'ppu', part: 'lcd', at: [-2.4, -2.16, 0], text: 'max 10 na linię → 6. znika', side: 'bottom', cls: 'hot' }
-        : { obj: 'ppu', part: 'lcd', at: [0, -2.16, 0], text: 'LCD · linia po linii', side: 'bottom', cls: 'hot' },
+        ? { obj: 'ppu', part: 'lcd', at: [-2.4, -2.16, 0], text: 'max 10 per line → the 6th disappears', side: 'bottom', cls: 'hot' }
+        : { obj: 'ppu', part: 'lcd', at: [0, -2.16, 0], text: 'LCD · line by line', side: 'bottom', cls: 'hot' },
     ] : [],
     ppuSpeed: step >= 2 ? 1 : 0.6,
     ppuVariant: step >= 3 ? 'oam' : 'normal',

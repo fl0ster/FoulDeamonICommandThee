@@ -85,7 +85,7 @@ export async function initTiles({ canvas, dither, uniqueEl, savedEl, src = 'mage
         }
       }
       uniqueEl.textContent = u;
-      savedEl.textContent = progress >= tiles.length ? `· ${tiles.length - unique} powtórek za darmo` : '';
+      savedEl.textContent = progress >= tiles.length ? `· ${tiles.length - unique} repeats for free` : '';
     } else {
       uniqueEl.textContent = '…';
       savedEl.textContent = '';

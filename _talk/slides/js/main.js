@@ -161,7 +161,7 @@ function broadcast() {
     type: 'state', idx, step, steps: s.steps, total: slides.length,
     title: s.dataset.title, part: s.dataset.part,
     notes: s.querySelector('.notes')?.innerHTML || '',
-    nextTitle: step < s.steps ? `${s.dataset.title} · krok ${step + 1}/${s.steps}` : next ? next.dataset.title : '— koniec —',
+    nextTitle: step < s.steps ? `${s.dataset.title} · step ${step + 1}/${s.steps}` : next ? next.dataset.title : '— end —',
   });
 }
 

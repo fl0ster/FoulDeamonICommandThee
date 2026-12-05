@@ -4,15 +4,15 @@
 
 const SR = 44100;
 const DUTIES = [0.125, 0.25, 0.5, 0.75];
-const fmtPct = (d) => `${String(d * 100).replace('.', ',')}%`;
+const fmtPct = (d) => `${d * 100}%`;
 
 // --- kształty fali kanału Wave: 32 próbki × 4 bity (0–15) ------------------------
 const q4 = (f) => Array.from({ length: 32 }, (_, i) => Math.max(0, Math.min(15, Math.round(f(i / 32)))));
 const WAVES = [
   ['sinus', q4((p) => 7.5 + 7.5 * Math.sin(p * Math.PI * 2))],
-  ['piła', q4((p) => p * 15.99 - 0.5)],
-  ['trójkąt', q4((p) => (p < 0.5 ? p * 2 : 2 - p * 2) * 15)],
-  ['własny', [15, 15, 14, 12, 9, 6, 4, 3, 3, 4, 6, 8, 10, 11, 11, 10, 8, 6, 5, 4, 4, 5, 7, 9, 11, 12, 13, 13, 12, 10, 7, 3]],
+  ['saw', q4((p) => p * 15.99 - 0.5)],
+  ['triangle', q4((p) => (p < 0.5 ? p * 2 : 2 - p * 2) * 15)],
+  ['custom', [15, 15, 14, 12, 9, 6, 4, 3, 3, 4, 6, 8, 10, 11, 11, 10, 8, 6, 5, 4, 4, 5, 7, 9, 11, 12, 13, 13, 12, 10, 7, 3]],
 ];
 
 // --- LFSR kanału Noise (15-bit lub 7-bit) ------------------------------------------
@@ -186,8 +186,8 @@ const DRAW = {
     const k = Math.floor(t / 1.6) % 5;
     const local = t % 1.6;
     let cycles = 4, duty, tag;
-    if (k < 4) { duty = DUTIES[k]; tag = `wypełnienie ${fmtPct(duty)}`; }
-    else { duty = 0.5; cycles = 2.5 * 2 ** (local * 1.2); tag = 'sweep ↑ (wysokość rośnie)'; }
+    if (k < 4) { duty = DUTIES[k]; tag = `duty ${fmtPct(duty)}`; }
+    else { duty = 0.5; cycles = 2.5 * 2 ** (local * 1.2); tag = 'sweep ↑ (pitch rising)'; }
     grid(s);
     trace(s, squarePts(s.W, s.H, cycles, duty, t * 0.8, 1));
     return tag;
@@ -198,7 +198,7 @@ const DRAW = {
     const duty = Math.floor(t / 2.4) % 2 ? 0.25 : 0.5;
     grid(s);
     trace(s, squarePts(s.W, s.H, 6, duty, t * 0.8, amp));
-    return `obwiednia ↓ · głośność ${Math.round(amp * 15)}/15`;
+    return `envelope ↓ · volume ${Math.round(amp * 15)}/15`;
   },
   3(s, t) { // 32 próbki × 16 poziomów, kształt zmienia się co 2 s
     const [name, table] = WAVES[Math.floor(t / 2) % WAVES.length];
@@ -215,7 +215,7 @@ const DRAW = {
       pts.push([i * step, y], [(i + 1) * step, y]);
     }
     trace(s, pts);
-    return `kształt: ${name} · 32 próbki × 16 poziomów`;
+    return `shape: ${name} · 32 samples × 16 levels`;
   },
   4(s, t) { // LFSR: 15-bit (syk) vs 7-bit (powtarzalny, metaliczny)
     const short = Math.floor(t / 2.2) % 2 === 1;
@@ -229,7 +229,7 @@ const DRAW = {
       pts.push([i * step, y], [(i + 1) * step, y]);
     }
     trace(s, pts);
-    return short ? 'LFSR 7-bit: wzór co 127 kroków (metaliczny)' : 'LFSR 15-bit: szum (syk, werbel)';
+    return short ? '7-bit LFSR: pattern repeats every 127 steps (metallic)' : '15-bit LFSR: noise (hiss, snare)';
   },
 };
 

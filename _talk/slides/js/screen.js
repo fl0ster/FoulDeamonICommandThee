@@ -195,8 +195,8 @@ const MODES = {
     }
     drawSprite(ctx, A.player, Math.floor(t * 5) % 3, 72, 84);
     drawFrame(ctx, A, 0, WIN_Y, 160, 32);
-    drawText(ctx, A, 'SCX ZMIENIANE', 8, 120);
-    drawText(ctx, A, 'W KAZDEJ LINII', 8, 128);
+    drawText(ctx, A, 'SCX CHANGES', 8, 120);
+    drawText(ctx, A, 'ON EVERY LINE', 8, 128);
   },
 };
 

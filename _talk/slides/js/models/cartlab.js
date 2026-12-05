@@ -180,7 +180,7 @@ export function createCartLab({ label } = {}) {
     p.position.set((i - 15.5) * 0.14, -BH / 2 + 0.3, FACE + 0.01);
     pcb.add(p);
   }
-  const rom = chip(2.0, 1.1, ['ROM', 'gra']);
+  const rom = chip(2.0, 1.1, ['ROM', 'game']);
   rom.position.set(-1.1, 1.6, FACE);
   const mbc = chip(1.3, 1.0, ['MBC']);
   mbc.position.set(1.4, 1.6, FACE);
@@ -330,7 +330,7 @@ export function createCartLab({ label } = {}) {
 
   // akcelerometr: chip + strzałki składowych grawitacji + kulka na „torze”
   const mAcc = mod('accel');
-  const acc = chip(1.0, 1.0, ['ACC', '2 osie']);
+  const acc = chip(1.0, 1.0, ['ACC', '2 axes']);
   acc.position.set(0, -1.0, FACE);
   mAcc.add(acc);
   const arrowX = fatArrow(C.hot);

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Widok prelegenta · GB Studio</title>
+<title>Presenter view · GB Studio</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
   html, body { overflow: auto; }
@@ -34,21 +34,21 @@
 <body>
 <div class="p-wrap">
   <div class="p-head">
-    <div><p class="p-part" id="part">—</p><p class="p-title" id="title">Czekam na prezentację…</p></div>
+    <div><p class="p-part" id="part">—</p><p class="p-title" id="title">Waiting for the presentation…</p></div>
     <p class="p-slide" id="num">— / —</p>
   </div>
   <div class="win notes-box">
-    <div class="win-bar"><span>notatki.txt</span><i></i><i></i><i></i></div>
-    <div class="win-body" id="notes"><p class="dim">Otwórz prezentację (index.html) i naciśnij <b>P</b>, albo przełącz slajd.</p></div>
+    <div class="win-bar"><span>notes.txt</span><i></i><i></i><i></i></div>
+    <div class="win-body" id="notes"><p class="dim">Open the presentation (index.html) and press <b>P</b>, or switch slides.</p></div>
   </div>
   <div class="side">
-    <div class="win"><div class="win-bar"><span>czas</span><i></i><i></i><i></i></div>
-      <div class="win-body"><p class="clock" id="timer">00:00<small>od startu · cel ~30 min</small></p><p class="clock" id="now" style="font-size:26px;margin-top:14px">--:--</p></div></div>
-    <div class="win"><div class="win-bar"><span>dalej</span><i></i><i></i><i></i></div>
+    <div class="win"><div class="win-bar"><span>time</span><i></i><i></i><i></i></div>
+      <div class="win-body"><p class="clock" id="timer">00:00<small>since start · target ~30 min</small></p><p class="clock" id="now" style="font-size:26px;margin-top:14px">--:--</p></div></div>
+    <div class="win"><div class="win-bar"><span>next</span><i></i><i></i><i></i></div>
       <div class="win-body"><p class="next" id="next">—</p><div class="steps" id="steps"></div></div></div>
     <div class="btns">
-      <button id="prev">◀ wstecz</button><button id="nextb">dalej ▶</button>
-      <button id="reset">reset czasu</button>
+      <button id="prev">◀ back</button><button id="nextb">next ▶</button>
+      <button id="reset">reset timer</button>
     </div>
   </div>
 </div>
@@ -62,7 +62,7 @@
     $('part').textContent = data.part;
     $('title').textContent = data.title;
     $('num').textContent = `${data.idx + 1} / ${data.total}`;
-    $('notes').innerHTML = data.notes || '<p class="dim">brak notatek</p>';
+    $('notes').innerHTML = data.notes || '<p class="dim">no notes</p>';
     $('next').textContent = data.nextTitle;
     $('steps').innerHTML = Array.from({ length: data.steps + 1 }, (_, i) => `<i class="${i <= data.step ? 'on' : ''}"></i>`).join('');
   };

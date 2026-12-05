@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Jak zrobić grę na Game Boya w GB Studio
+   How to Make a Game Boy Game in GB Studio
    Retro web 1997–2003 × współczesna typografia. Paleta: Foul Deamon.
    ========================================================================== */
 
@@ -292,7 +292,7 @@ code { font-family: var(--mono); background: rgba(165, 99, 189, .18); border: 1p
 .lines-visible { flex: 144; background: repeating-linear-gradient(180deg, var(--hi) 0 2px, var(--panel) 2px 4px); color: var(--cream); padding-left: 14px; }
 .lines-vblank { flex: 10; background: var(--hot); color: var(--void); white-space: nowrap; overflow: visible; text-indent: -132px; text-align: left; }
 .lines-vblank { text-indent: 0; font-size: 0; }
-.lines-bar::after { content: '10 linii VBlank ↑'; position: absolute; right: 0; top: 48px; font: 400 14px/1 var(--pixel); color: var(--hot); }
+.lines-bar::after { content: '10 VBlank lines ↑'; position: absolute; right: 0; top: 48px; font: 400 14px/1 var(--pixel); color: var(--hot); }
 .lines-marker { position: absolute; top: -6px; bottom: -6px; width: 4px; background: var(--cream); box-shadow: 0 0 12px var(--cream); left: calc(var(--line, 0) / 154 * 100%); }
 .frame-budget p.mono { margin-top: 16px; }
 .slide[data-scene="ppu"] .quote { left: auto; right: 120px; max-width: 700px; }
