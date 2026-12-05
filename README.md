@@ -13,6 +13,8 @@
   &nbsp;·&nbsp;
   <a href="#the-talk">🎤 The talk</a>
   &nbsp;·&nbsp;
+  <a href="https://youtu.be/4dqileSm-UQ">📺 Watch the talk</a>
+  &nbsp;·&nbsp;
   <a href="#under-the-hood">🔧 Under the hood</a>
 </p>
 
@@ -21,7 +23,7 @@
 This repository has two parts:
 
 1. **The game**: the complete GB Studio project for *Foul Deamon I Command Thee* (working title: *Gig Deamon*).
-2. **The talk**: *"Jak zrobić grę na Game Boya w GB Studio"* ("How to make a Game Boy game in GB Studio"). It is a ~30-minute talk that uses this game as its running example. The slides are a self-contained 3D web page.
+2. **The talk**: *"How to make a Game Boy game in GB Studio"*. It is a ~30-minute talk that uses this game as its running example. The slides are a self-contained 3D web page.
 
 ---
 
@@ -198,8 +200,10 @@ The whole game was planned on a single storyboard before any GB Studio work star
 
 ## The talk
 
-> **Jak zrobić grę na Game Boya w GB Studio**
-> *How to make a Game Boy game in GB Studio*. A ~30 min talk (in Polish) for computer science students at a Jagiellonian University (UJ) conference.
+> **How to make a Game Boy game in GB Studio**
+> A ~30 min talk (in English) for computer science students at a Jagiellonian University (UJ) conference.
+
+📺 **[Watch the recording on YouTube](https://youtu.be/4dqileSm-UQ)**
 
 The main message: **a real game for a 35-year-old console now fits in a single weekend**, and the Game Boy's limitations are what make it such a good game jam platform.
 
@@ -211,7 +215,7 @@ The main message: **a real game for a 35-year-old console now fits in a single w
 
 ### The slides
 
-`_talk/slides-new/` is a self-contained web presentation built with **three.js**. It works fully offline. It features:
+`_talk/slides/` is a self-contained web presentation built with **three.js**. It works fully offline. It features:
 
 - procedural 3D models of the Game Boy DMG, Pocket, Light and Color, plus an exploded cartridge,
 - an animated breakdown of the PPU layers (background, window, sprites),
@@ -222,12 +226,12 @@ The main message: **a real game for a 35-year-old console now fits in a single w
 To run it, serve the folder over HTTP (ES modules don't load from `file://`):
 
 ```bash
-cd _talk/slides-new
+cd _talk/slides
 python3 -m http.server 8080
 # open http://localhost:8080 and press F for fullscreen
 ```
 
-Keys: **← / →** to navigate · **F** fullscreen · **P** presenter view (notes and timer) · **O** slide overview · **B** blank screen. More in [`_talk/slides-new/README.md`](_talk/slides-new/README.md) (in Polish).
+Keys: **← / →** to navigate · **F** fullscreen · **P** presenter view (notes and timer) · **O** slide overview · **B** blank screen. More in [`_talk/slides/README.md`](_talk/slides/README.md) (in Polish).
 
 The speaker script with timings is in [`_talk/Draft.md`](_talk/Draft.md). The first brainstorm is in [`_talk/RoughDraft.md`](_talk/RoughDraft.md).
 
@@ -249,7 +253,7 @@ The speaker script with timings is in [`_talk/Draft.md`](_talk/Draft.md). The fi
 └── _talk/
     ├── Draft.md         Talk script (Polish)
     ├── RoughDraft.md    First notes for the talk
-    └── slides-new/      The three.js slide deck
+    └── slides/          The three.js slide deck
 ```
 
 ## Credits
@@ -257,4 +261,4 @@ The speaker script with timings is in [`_talk/Draft.md`](_talk/Draft.md). The fi
 - **Game, art and talk:** Filip Loster ([filiploster.com](https://www.filiploster.com))
 - Made for the **Spelkollektivet Halloween Game Jam 2026**
 - Built with [GB Studio](https://www.gbstudio.dev)
-- The slides use three.js (MIT), qrcode-generator (MIT), the fonts Silkscreen, Instrument Serif and JetBrains Mono (SIL OFL 1.1), and public-domain console photos by Evan-Amos (Wikimedia Commons). See the [slides README](_talk/slides-new/README.md#licencje-zależności) for details.
+- The slides use three.js (MIT), qrcode-generator (MIT), the fonts Silkscreen, Instrument Serif and JetBrains Mono (SIL OFL 1.1), and public-domain console photos by Evan-Amos (Wikimedia Commons). See the [slides README](_talk/slides/README.md#licencje-zależności) for details.
